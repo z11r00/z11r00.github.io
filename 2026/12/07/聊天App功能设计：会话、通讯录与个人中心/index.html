@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>聊天App功能设计：会话、通讯录与个人中心 | ZERO开发</title><meta name="author" content="北桥苏"><meta name="copyright" content="北桥苏"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="聊天App功能设计：会话、通讯录与个人中心">
+<meta property="og:type" content="article">
+<meta property="og:title" content="聊天App功能设计：会话、通讯录与个人中心">
+<meta property="og:url" content="https://www.zerofc.cn/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/index.html">
+<meta property="og:site_name" content="ZERO开发">
+<meta property="og:description" content="聊天App功能设计：会话、通讯录与个人中心">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zerofc.cn/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg">
+<meta property="article:published_time" content="2026-12-07T07:56:01.000Z">
+<meta property="article:modified_time" content="2026-12-07T09:35:56.821Z">
+<meta property="article:author" content="北桥苏">
+<meta property="article:tag" content="功能设计">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.zerofc.cn/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "聊天App功能设计：会话、通讯录与个人中心",
+  "url": "https://www.zerofc.cn/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/",
+  "image": "https://www.zerofc.cn/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg",
+  "datePublished": "2026-12-07T07:56:01.000Z",
+  "dateModified": "2026-12-07T09:35:56.821Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "北桥苏",
+      "url": "https://www.zerofc.cn"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://www.zerofc.cn/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7427096263e5395246ffa2aa60b9664b";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '聊天App功能设计：会话、通讯录与个人中心',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.2.0"><link rel="alternate" href="/atom.xml" title="ZERO开发" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">97</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">12</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa-fw fa fa-cloud-upload-alt"></i><span> 个人产品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/ai_center/"><i class="fa-fw fa fa-code"></i><span> AI实验室</span></a></li><li><a class="site-page child" href="/mall/"><i class="fa-fw fa-fw fa fa-shopping-bag"></i><span> 资源共享</span></a></li><li><a class="site-page child" href="/webstack/"><i class="fa-fw fa-fw fas fa-tachometer-alt"></i><span> 导航平台</span></a></li><li><a class="site-page child" href="/game/"><i class="fa-fw fa-fw fas fa-gamepad"></i><span> 游戏平台</span></a></li><li><a class="site-page child" href="/wtools/"><i class="fa-fw fa-fw fa fa-briefcase"></i><span> 工具平台</span></a></li><li><a class="site-page child" href="/proc/"><i class="fa-fw fa-fw fa fa-th"></i><span> 项目中心</span></a></li><li><a class="site-page child" href="http://tools.zerofc.cn/"><i class="fa-fw fa-fw fa fa-bookmark"></i><span> 轻量工具</span></a></li><li><a class="site-page child" href="/video/"><i class="fa-fw fa-fw fas fa-video"></i><span> 视频平台</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/logo.png" alt="Logo"><span class="site-name">ZERO开发</span></a><a class="nav-page-title" href="/"><span class="site-name">聊天App功能设计：会话、通讯录与个人中心</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa-fw fa fa-cloud-upload-alt"></i><span> 个人产品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/ai_center/"><i class="fa-fw fa fa-code"></i><span> AI实验室</span></a></li><li><a class="site-page child" href="/mall/"><i class="fa-fw fa-fw fa fa-shopping-bag"></i><span> 资源共享</span></a></li><li><a class="site-page child" href="/webstack/"><i class="fa-fw fa-fw fas fa-tachometer-alt"></i><span> 导航平台</span></a></li><li><a class="site-page child" href="/game/"><i class="fa-fw fa-fw fas fa-gamepad"></i><span> 游戏平台</span></a></li><li><a class="site-page child" href="/wtools/"><i class="fa-fw fa-fw fa fa-briefcase"></i><span> 工具平台</span></a></li><li><a class="site-page child" href="/proc/"><i class="fa-fw fa-fw fa fa-th"></i><span> 项目中心</span></a></li><li><a class="site-page child" href="http://tools.zerofc.cn/"><i class="fa-fw fa-fw fa fa-bookmark"></i><span> 轻量工具</span></a></li><li><a class="site-page child" href="/video/"><i class="fa-fw fa-fw fas fa-video"></i><span> 视频平台</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">聊天App功能设计：会话、通讯录与个人中心</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-07T07:56:01.000Z" title="发表于 2026-12-07 15:56:01">2026-12-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-07T09:35:56.821Z" title="更新于 2026-12-07 17:35:56">2026-12-07</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%85%B6%E4%BB%96%E7%BC%96%E7%A8%8B/">其他编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><h2 id="一、前言"><a href="#一、前言" class="headerlink" title="一、前言"></a>一、前言</h2><p>聊天 App 看起来是再普通不过的产品，真要自己从零搭一套，光是底部那几个 Tab 的取舍就够琢磨一阵。</p>
+<p>这篇文章不聊具体的框架和选型，只从功能设计的角度，把一套 IM 聊天 App 最常见的几个模块拆开说说：会话、通讯录、消息交互、个人中心、设置。都是通用设计，换个业务场景也能套用。</p>
+<h2 id="二、整体结构"><a href="#二、整体结构" class="headerlink" title="二、整体结构"></a>二、整体结构</h2><p>主流聊天 App 底部基本都是四个 Tab：<strong>聊天 &#x2F; 通讯录 &#x2F; 规则（或发现）&#x2F; 我的</strong>。</p>
+<ul>
+<li><strong>聊天</strong>：承载所有会话，是用户停留最久的地方。</li>
+<li><strong>通讯录</strong>：群聊、好友、系统会话的入口。</li>
+<li><strong>规则 &#x2F; 发现</strong>：放说明页或扩展功能。</li>
+<li><strong>我的</strong>：个人信息与全局设置的聚合。</li>
+</ul>
+<p>这种四 Tab 结构的好处是层级浅、上手快，用户几乎零学习成本。</p>
+<h2 id="三、客户端功能"><a href="#三、客户端功能" class="headerlink" title="三、客户端功能"></a>三、客户端功能</h2><p>App 底部四大 Tab：<strong>聊天 &#x2F; 通讯录 &#x2F; 规则 &#x2F; 我的</strong>，整体界面仿主流聊天软件，用户上手零门槛。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>💬 聊天模块</td>
+<td>聊天会话列表，含「新的朋友」「通知公告」系统会话，群聊未读红点提醒</td>
+</tr>
+<tr>
+<td>👥 通讯录</td>
+<td>群聊列表、好友列表，右上角支持「扫一扫」「添加好友」，内置充值客服好友</td>
+</tr>
+<tr>
+<td>🧧 红包消息</td>
+<td>聊天流内展示红包卡片（金额&#x2F;份数&#x2F;雷值）、领取状态提示「已领完」</td>
+</tr>
+<tr>
+<td>📖 规则中心</td>
+<td>玩法规则说明页，帮助新用户快速理解扫雷红包规则</td>
+</tr>
+<tr>
+<td>👤 个人中心</td>
+<td>头像、昵称、ID、个性签名展示，二维码名片，各功能入口聚合</td>
+</tr>
+<tr>
+<td>⚙️ 设置</td>
+<td>修改资料、设置支付密码、设置登录密码、清除聊天记录、退出登录</td>
+</tr>
+</tbody></table>
+<h3 id="聊天交互细节"><a href="#聊天交互细节" class="headerlink" title="聊天交互细节"></a>聊天交互细节</h3><ul>
+<li>支持文字、语音消息输入，底部快捷「红包」按钮一键发包。</li>
+<li>群聊支持<strong>禁言管控</strong>（截图展示「当前禁止发言」状态），配合后台管理群秩序。</li>
+<li>红包卡片在会话内直观显示「金额&#x2F;份数」与「恭喜发财，大吉大利」祝福语。</li>
+<li>内置官方<strong>充值客服</strong>会话入口，用户可直接联系客服处理充值问题。</li>
+</ul>
+<p><img src="/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261207143330_22_2.jpg" alt="img"></p>
+<h2 id="四、会话模块"><a href="#四、会话模块" class="headerlink" title="四、会话模块"></a>四、会话模块</h2><p>会话列表是聊天 App 的门面，设计上有几个细节值得注意：</p>
+<ul>
+<li><strong>系统会话</strong>：把「新的朋友」「通知公告」这类系统消息固定置顶，和普通聊天会话区分开。</li>
+<li><strong>未读提醒</strong>：群聊或单聊有新消息时，列表项右侧显示红点与未读数。</li>
+<li><strong>消息摘要</strong>：列表项展示最后一条消息的摘要，让用户不点进去就知道大概内容。</li>
+<li><strong>时间显示</strong>：右侧显示最后消息时间，格式可按「今天显示时分 &#x2F; 昨天 &#x2F; 更早显示日期」逐级退化。</li>
+</ul>
+<p>点进会话后，消息流支持文字、语音等常见类型；底部输入区放快捷入口（如语音、表情、加号扩展），把高频操作放在拇指能到的位置。</p>
+<p><img src="/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261207143337_29_2.jpg" alt="img"></p>
+<h2 id="五、通讯录模块"><a href="#五、通讯录模块" class="headerlink" title="五、通讯录模块"></a>五、通讯录模块</h2><p>通讯录负责管理关系链，通常分成几块：</p>
+<ul>
+<li><strong>群聊列表</strong>：我已加入的群，按名称或活跃度排序。</li>
+<li><strong>好友列表</strong>：好友按首字母分组，带索引条方便快速定位。</li>
+<li><strong>顶部操作</strong>：右上角「+」里放「扫一扫」「添加好友」这类低频但必要的入口。</li>
+<li><strong>系统联系人</strong>：官方客服、通知号等，和普通好友视觉上做区分。</li>
+</ul>
+<p>群聊和好友分开呈现是关键——两者的操作语义完全不同，混在一起会让用户困惑。</p>
+<h2 id="六、个人中心"><a href="#六、个人中心" class="headerlink" title="六、个人中心"></a>六、个人中心</h2><p>个人中心是用户「自己」的入口，信息密度可以高一些：</p>
+<ul>
+<li><strong>资料区</strong>：头像、昵称、ID、个性签名，右上角可进二维码名片。</li>
+<li><strong>功能入口区</strong>：把钱包、客服、反馈、设置等入口做成列表，用图标 + 文字 + 右箭头统一表达。</li>
+<li><strong>视觉分层</strong>：用浅色分隔带把不同组别的功能块隔开，降低阅读负担。</li>
+</ul>
+<p>这里的设计原则是：<strong>入口可以多，但排列必须有规律</strong>。用户记不住具体位置没关系，只要分组清晰，靠扫就能找到。</p>
+<p><img src="/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261207143333_26_2.jpg" alt="img"></p>
+<h2 id="七、设置页"><a href="#七、设置页" class="headerlink" title="七、设置页"></a>七、设置页</h2><p>设置页是典型的「列表式设置」，几项通用能力：</p>
+<ul>
+<li>修改资料（头像、昵称、签名）</li>
+<li>账号安全（登录密码等）</li>
+<li>清除聊天记录</li>
+<li>退出登录（用醒目按钮置底）</li>
+</ul>
+<p>设置项按「资料 → 安全 → 数据 → 退出」的顺序排，符合用户从常用到危险的心理预期。 destructive 操作（清记录、退出）要放到底部并做视觉强调，避免误触。</p>
+<h2 id="八、后台管理功能（Web-运营中心）"><a href="#八、后台管理功能（Web-运营中心）" class="headerlink" title="八、后台管理功能（Web 运营中心）"></a>八、后台管理功能（Web 运营中心）</h2><p>后台为 Web 端，顶部含「运营中心 &#x2F; 系统管理」，左侧菜单覆盖全部运营场景。</p>
+<h3 id="会员管理"><a href="#会员管理" class="headerlink" title="会员管理"></a>会员管理</h3><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>会员列表</td>
+<td>展示 ID、昵称、头像、手机号、金币余额、身份、中雷&#x2F;埋雷&#x2F;自动抢设置、注册时间，支持编辑、加好友、删除</td>
+</tr>
+<tr>
+<td>充值流水</td>
+<td>所有用户充值记录可查</td>
+</tr>
+<tr>
+<td>提现处理</td>
+<td>用户提现申请审核与处理</td>
+</tr>
+<tr>
+<td>会员反馈</td>
+<td>收集处理 App 内用户意见反馈</td>
+</tr>
+<tr>
+<td>资金流水</td>
+<td>全平台资金变动明细，财务对账一目了然</td>
+</tr>
+</tbody></table>
+<h3 id="群聊管理"><a href="#群聊管理" class="headerlink" title="群聊管理"></a>群聊管理</h3><ul>
+<li>群聊列表：统一管理平台所有群聊，可进行禁言、解散等群控操作。</li>
+</ul>
+<h3 id="游戏设置"><a href="#游戏设置" class="headerlink" title="游戏设置"></a>游戏设置</h3><ul>
+<li><strong>表情管理：</strong> 维护聊天表情素材库。</li>
+<li><strong>玩法设置：</strong> 配置扫雷玩法的各项参数。</li>
+<li><strong>通知公告：</strong> 向 App 端推送系统公告。</li>
+<li><strong>发包人配置（发包机器人）：</strong> 见下节重点说明。</li>
+</ul>
+<hr>
+<h2 id="九、运营风控配置"><a href="#九、运营风控配置" class="headerlink" title="九、运营风控配置"></a>九、运营风控配置</h2><h3 id="1-发包机器人（自动发包）"><a href="#1-发包机器人（自动发包）" class="headerlink" title="1. 发包机器人（自动发包）"></a>1. 发包机器人（自动发包）</h3><p>后台「发包人配置」可一键开启机器人在群内模拟发包，制造活跃氛围。可配置项：</p>
+<ul>
+<li><strong>开关：</strong> 1 开 &#x2F; 0 关。</li>
+<li><strong>发包金额：</strong> 支持逗号分隔多金额轮播（如 20,30,40,80,50,120,40,150,20,200,30,220,110,30,70,40,90）。</li>
+<li><strong>发包个数：</strong> 每份红包的份数（如 7,9）。</li>
+<li><strong>发包雷值：</strong> 预设雷值序列（如 1,25,59,72,59,3,35,78,32,7,2,258,346,1267,3489,237,4690,2850,1479,469,70,458,235）。</li>
+<li><strong>定时间隔：</strong> 发包间隔秒数（如 20 秒），全自动定时发送。</li>
+</ul>
+<p><img src="/img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261207143349_35_2.jpg" alt="img"></p>
+<h3 id="2-会员级别与玩法调控（编辑会员）"><a href="#2-会员级别与玩法调控（编辑会员）" class="headerlink" title="2. 会员级别与玩法调控（编辑会员）"></a>2. 会员级别与玩法调控（编辑会员）</h3><p>后台可对单个会员进行精细化调控，是运营控场的核心能力：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>可选值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>客级</td>
+<td>否 &#x2F; 是</td>
+<td>标记客户等级</td>
+</tr>
+<tr>
+<td>中雷设置</td>
+<td>正常 &#x2F; 百分百中雷 &#x2F; 永不中雷</td>
+<td>调控该用户抢包时的中雷概率</td>
+</tr>
+<tr>
+<td>埋雷设置</td>
+<td>正常 &#x2F; 百分百不中雷</td>
+<td>调控该用户发包时被他人中的概率</td>
+</tr>
+<tr>
+<td>自动抢红包</td>
+<td>不开启 &#x2F; 自动抢 &#x2F; 延时抢</td>
+<td>机器人自动抢包策略</td>
+</tr>
+<tr>
+<td>登录密码</td>
+<td>后台可重置</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注：当用户为最后一个红包领取者时，「百分百中雷 &#x2F; 永不中雷」不生效，逻辑与截图备注一致，保证结算公平性。</p>
+</blockquote>
+<hr>
+<h2 id="十、源码交付说明"><a href="#十、源码交付说明" class="headerlink" title="十、源码交付说明"></a>十、源码交付说明</h2><h3 id="交付内容"><a href="#交付内容" class="headerlink" title="交付内容"></a>交付内容</h3><ul>
+<li>✅ Android &#x2F; iOS &#x2F; H5 &#x2F; 小程序全端源码（一套代码全量打包出包）</li>
+<li>✅ 服务端接口源码（含红包结算、资金、代理分佣等核心逻辑）</li>
+<li>✅ Web 后台管理系统源码（运营中心）</li>
+<li>✅ 数据库结构文件</li>
+<li>✅ 部署文档 &#x2F; 接口文档（随源码附带）</li>
+</ul>
+<h3 id="系统亮点速览"><a href="#系统亮点速览" class="headerlink" title="系统亮点速览"></a>系统亮点速览</h3><table>
+<thead>
+<tr>
+<th>亮点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>🎯 玩法成熟</td>
+<td>扫雷红包自动结算，规则透明、体验流畅，用户留存高</td>
+</tr>
+<tr>
+<td>🤖 机器人托管</td>
+<td>自动发包 + 自动抢包，新群冷启动快速制造人气</td>
+</tr>
+<tr>
+<td>📈 多级分销</td>
+<td>多级代理返佣，推广拉新裂变，收益实时到账</td>
+</tr>
+<tr>
+<td>🛡️ 精细风控</td>
+<td>单用户中雷 &#x2F; 埋雷 &#x2F; 自动抢独立调控，运营掌控力强</td>
+</tr>
+<tr>
+<td>💼 资金闭环</td>
+<td>充值、提现、红包、赔付、佣金全在钱包内自动流转</td>
+</tr>
+<tr>
+<td>🔧 易于二开</td>
+<td>前后端分离、结构清晰，支持换皮与功能二次开发</td>
+</tr>
+<tr>
+<td>📱 全端覆盖</td>
+<td>一套代码打包 Android、iOS、H5、小程序四端，覆盖全部用户入口</td>
+</tr>
+</tbody></table>
+<h3 id="技术与部署"><a href="#技术与部署" class="headerlink" title="技术与部署"></a>技术与部署</h3><ul>
+<li>后台 Web 管理，浏览器即可运营，无需安装客户端。</li>
+<li>一套代码支持 Android、iOS、H5、小程序全量打包发布，用户扫码即可下载或进入，支持品牌 Logo &#x2F; 名称替换（换皮）。</li>
+<li>提供部署指导，协助买家完成服务器部署与上线。</li>
+</ul>
+<hr>
+<h2 id="十一、价格套餐"><a href="#十一、价格套餐" class="headerlink" title="十一、价格套餐"></a>十一、价格套餐</h2><h3 id="各套餐包含内容"><a href="#各套餐包含内容" class="headerlink" title="各套餐包含内容"></a>各套餐包含内容</h3><h4 id="1-入门款-¥899"><a href="#1-入门款-¥899" class="headerlink" title="1. 入门款　¥899"></a>1. 入门款　¥899</h4><ul>
+<li>✅ Android &#x2F; iOS &#x2F; H5 &#x2F; 小程序全端源码</li>
+<li>✅ 服务端接口源码 + Web 后台源码 + 数据库结构</li>
+<li>✅ 部署文档 &#x2F; 接口文档</li>
+<li>⛔ 不含代部署、不含售后（仅发资料）</li>
+</ul>
+<blockquote>
+<p>说明：完整可用源码，能自行跑通；需代部署或售后可升级到标准版。</p>
+</blockquote>
+<h2 id="十二、写在后面"><a href="#十二、写在后面" class="headerlink" title="十二、写在后面"></a>十二、写在后面</h2><p>聊天 App 的功能设计，难点从来不在「能不能做出来」，而在「怎么让用户不用想就能用」。</p>
+<p>会话列表的红点规则、通讯录的分组逻辑、设置项的排列顺序——这些看起来都是小细节，但正是它们决定了产品用起来是顺手还是别扭。把这些通用模块吃透，换任何业务都能搭出一个结构清晰的 IM，想要咨询的时候可以对</p>
+<h2 id="个人游戏开发"><a href="#个人游戏开发" class="headerlink" title="个人游戏开发"></a>个人游戏开发</h2><p><img src="https://www.zerofc.cn/img/PHP%E5%A6%82%E4%BD%95%E5%9C%A8Windows%E4%B8%AD%E5%AE%9A%E4%B9%89CMD%E5%91%BD%E4%BB%A4/image-20240805201033707.png" alt="image-20250408192801332"></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zerofc.cn">北桥苏</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zerofc.cn/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/">https://www.zerofc.cn/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zerofc.cn" target="_blank">ZERO开发</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1/">功能设计</a></div><div class="post-share"><div class="social-share" data-image="/./img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏一下~</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/qrcode/wechat_trade.jpg" target="_blank"><img class="post-qr-code-img" src="/img/qrcode/wechat_trade.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/qrcode/alipay_trade.jpg" target="_blank"><img class="post-qr-code-img" src="/img/qrcode/alipay_trade.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/" title="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画"><img class="cover" src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画</div></div><div class="info-2"><div class="info-item-1">一、前言以前改一帧曲线，得在 Spine 里点开 Graph 面板拖贝塞尔手柄。 如果说现在有了 AI 后，你只需在对话框里说一句”idle 呼吸幅度减半、尾巴延后两帧、第 40 帧眨个眼”，它就会替你去改 JSON、校验、再导回 .spine。 它不模拟鼠标、不往 Spine 里塞插件，走的是官方认的那条路：导出 JSON → 改文本 → CLI Import Data 回写，每次自动留 .bak。 路还是原来的路，只不过不用人工从零开始手搓游戏动画了，下面就介绍一下如何在 WorkBuddy 指挥 Spine 3.8.75 制作动画，用的是 spine-mcp-server。  二、spine-mcp-server 介绍地址：https://github.com/zhoushengmin/spine-mcp-server 目前唯一把 Spine 3.8.75 Professional 的编辑器能力按 55 个 MCP 工具包出来、专门给 Trae &#x2F; Cursor &#x2F; WorkBuddy 这类 AI 客户端”使唤”的本地服务。 这里有一个大前提：如果安装和...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">北桥苏</div><div class="author-info-description">公众号：ZERO开发</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">97</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">12</div></a></div><a id="card-info-btn" href="https://space.bilibili.com/286666708/"><i class="fas fa-video"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/z11r00" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="tencent://message/?uin=2652364582&amp;Menu=yes" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">微信公众号：ZERO开发，致力于为猿友们提供有价值的内容</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">一、前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84"><span class="toc-number">2.</span> <span class="toc-text">二、整体结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8A%9F%E8%83%BD"><span class="toc-number">3.</span> <span class="toc-text">三、客户端功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%81%8A%E5%A4%A9%E4%BA%A4%E4%BA%92%E7%BB%86%E8%8A%82"><span class="toc-number">3.1.</span> <span class="toc-text">聊天交互细节</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%BC%9A%E8%AF%9D%E6%A8%A1%E5%9D%97"><span class="toc-number">4.</span> <span class="toc-text">四、会话模块</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E6%A8%A1%E5%9D%97"><span class="toc-number">5.</span> <span class="toc-text">五、通讯录模块</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83"><span class="toc-number">6.</span> <span class="toc-text">六、个人中心</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%AE%BE%E7%BD%AE%E9%A1%B5"><span class="toc-number">7.</span> <span class="toc-text">七、设置页</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E5%90%8E%E5%8F%B0%E7%AE%A1%E7%90%86%E5%8A%9F%E8%83%BD%EF%BC%88Web-%E8%BF%90%E8%90%A5%E4%B8%AD%E5%BF%83%EF%BC%89"><span class="toc-number">8.</span> <span class="toc-text">八、后台管理功能（Web 运营中心）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%9A%E5%91%98%E7%AE%A1%E7%90%86"><span class="toc-number">8.1.</span> <span class="toc-text">会员管理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BE%A4%E8%81%8A%E7%AE%A1%E7%90%86"><span class="toc-number">8.2.</span> <span class="toc-text">群聊管理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%B8%E6%88%8F%E8%AE%BE%E7%BD%AE"><span class="toc-number">8.3.</span> <span class="toc-text">游戏设置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E8%BF%90%E8%90%A5%E9%A3%8E%E6%8E%A7%E9%85%8D%E7%BD%AE"><span class="toc-number">9.</span> <span class="toc-text">九、运营风控配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%8F%91%E5%8C%85%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%88%E8%87%AA%E5%8A%A8%E5%8F%91%E5%8C%85%EF%BC%89"><span class="toc-number">9.1.</span> <span class="toc-text">1. 发包机器人（自动发包）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BC%9A%E5%91%98%E7%BA%A7%E5%88%AB%E4%B8%8E%E7%8E%A9%E6%B3%95%E8%B0%83%E6%8E%A7%EF%BC%88%E7%BC%96%E8%BE%91%E4%BC%9A%E5%91%98%EF%BC%89"><span class="toc-number">9.2.</span> <span class="toc-text">2. 会员级别与玩法调控（编辑会员）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E6%BA%90%E7%A0%81%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E"><span class="toc-number">10.</span> <span class="toc-text">十、源码交付说明</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%A4%E4%BB%98%E5%86%85%E5%AE%B9"><span class="toc-number">10.1.</span> <span class="toc-text">交付内容</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E4%BA%AE%E7%82%B9%E9%80%9F%E8%A7%88"><span class="toc-number">10.2.</span> <span class="toc-text">系统亮点速览</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E4%B8%8E%E9%83%A8%E7%BD%B2"><span class="toc-number">10.3.</span> <span class="toc-text">技术与部署</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E4%BB%B7%E6%A0%BC%E5%A5%97%E9%A4%90"><span class="toc-number">11.</span> <span class="toc-text">十一、价格套餐</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%84%E5%A5%97%E9%A4%90%E5%8C%85%E5%90%AB%E5%86%85%E5%AE%B9"><span class="toc-number">11.1.</span> <span class="toc-text">各套餐包含内容</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%85%A5%E9%97%A8%E6%AC%BE-%C2%A5899"><span class="toc-number">11.1.1.</span> <span class="toc-text">1. 入门款　¥899</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E5%86%99%E5%9C%A8%E5%90%8E%E9%9D%A2"><span class="toc-number">12.</span> <span class="toc-text">十二、写在后面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AA%E4%BA%BA%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91"><span class="toc-number">13.</span> <span class="toc-text">个人游戏开发</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/" title="聊天App功能设计：会话、通讯录与个人中心"><img src="/./img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="聊天App功能设计：会话、通讯录与个人中心"/></a><div class="content"><a class="title" href="/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/" title="聊天App功能设计：会话、通讯录与个人中心">聊天App功能设计：会话、通讯录与个人中心</a><time datetime="2026-12-07T07:56:01.000Z" title="发表于 2026-12-07 15:56:01">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/" title="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画"/></a><div class="content"><a class="title" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/" title="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画">AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画</a><time datetime="2026-12-01T07:31:06.000Z" title="发表于 2026-12-01 15:31:06">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/" title="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨"/></a><div class="content"><a class="title" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/" title="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨">AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨</a><time datetime="2026-12-01T07:27:10.000Z" title="发表于 2026-12-01 15:27:10">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/" title="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator"/></a><div class="content"><a class="title" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/" title="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator">AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator</a><time datetime="2026-12-01T06:24:45.000Z" title="发表于 2026-12-01 14:24:45">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/05/02/natapp%E6%98%A0%E5%B0%84%E6%9C%AC%E5%9C%B0vue%E9%A1%B9%E7%9B%AE%E6%8A%A5%E9%94%99/" title="natapp映射本地vue项目报错"><img src="/./img/natapp%E6%98%A0%E5%B0%84%E6%9C%AC%E5%9C%B0vue%E9%A1%B9%E7%9B%AE%E6%8A%A5%E9%94%99/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="natapp映射本地vue项目报错"/></a><div class="content"><a class="title" href="/2026/05/02/natapp%E6%98%A0%E5%B0%84%E6%9C%AC%E5%9C%B0vue%E9%A1%B9%E7%9B%AE%E6%8A%A5%E9%94%99/" title="natapp映射本地vue项目报错">natapp映射本地vue项目报错</a><time datetime="2026-05-01T16:00:00.000Z" title="发表于 2026-05-02 00:00:00">2026-05-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2017 - 2026 By 北桥苏</span></div><div class="footer_custom_text">Copyright© ZERO开发-独立开发者的日常总结<br/><a href="https://beian.miit.gov.cn/" target="_blank">赣ICP备16002525号-1</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: 'Ov23…………1C6fM',
+      clientSecret: '4304…………44433f77352',
+      repo: 'z11r00.github.io',
+      owner: 'z11r00',
+      admin: ['z11r00'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '99c5bc8e4839f96f166be4ca19839dc9'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
