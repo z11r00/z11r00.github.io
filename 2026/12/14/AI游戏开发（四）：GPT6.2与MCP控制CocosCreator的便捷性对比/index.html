@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比 | ZERO开发</title><meta name="author" content="北桥苏"><meta name="copyright" content="北桥苏"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比">
+<meta property="og:url" content="https://www.zerofc.cn/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/index.html">
+<meta property="og:site_name" content="ZERO开发">
+<meta property="og:description" content="AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zerofc.cn/img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/cover.jpg">
+<meta property="article:published_time" content="2026-12-14T10:11:11.000Z">
+<meta property="article:modified_time" content="2026-12-14T10:25:11.176Z">
+<meta property="article:author" content="北桥苏">
+<meta property="article:tag" content="AI游戏开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.zerofc.cn/img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/cover.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比",
+  "url": "https://www.zerofc.cn/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/",
+  "image": "https://www.zerofc.cn/img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/cover.jpg",
+  "datePublished": "2026-12-14T10:11:11.000Z",
+  "dateModified": "2026-12-14T10:25:11.176Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "北桥苏",
+      "url": "https://www.zerofc.cn"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://www.zerofc.cn/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7427096263e5395246ffa2aa60b9664b";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.2.0"><link rel="alternate" href="/atom.xml" title="ZERO开发" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">98</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">12</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa-fw fa fa-cloud-upload-alt"></i><span> 个人产品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/ai_center/"><i class="fa-fw fa fa-code"></i><span> AI实验室</span></a></li><li><a class="site-page child" href="/mall/"><i class="fa-fw fa-fw fa fa-shopping-bag"></i><span> 资源共享</span></a></li><li><a class="site-page child" href="/webstack/"><i class="fa-fw fa-fw fas fa-tachometer-alt"></i><span> 导航平台</span></a></li><li><a class="site-page child" href="/game/"><i class="fa-fw fa-fw fas fa-gamepad"></i><span> 游戏平台</span></a></li><li><a class="site-page child" href="/wtools/"><i class="fa-fw fa-fw fa fa-briefcase"></i><span> 工具平台</span></a></li><li><a class="site-page child" href="/proc/"><i class="fa-fw fa-fw fa fa-th"></i><span> 项目中心</span></a></li><li><a class="site-page child" href="http://tools.zerofc.cn/"><i class="fa-fw fa-fw fa fa-bookmark"></i><span> 轻量工具</span></a></li><li><a class="site-page child" href="/video/"><i class="fa-fw fa-fw fas fa-video"></i><span> 视频平台</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/logo.png" alt="Logo"><span class="site-name">ZERO开发</span></a><a class="nav-page-title" href="/"><span class="site-name">AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa-fw fa fa-cloud-upload-alt"></i><span> 个人产品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/ai_center/"><i class="fa-fw fa fa-code"></i><span> AI实验室</span></a></li><li><a class="site-page child" href="/mall/"><i class="fa-fw fa-fw fa fa-shopping-bag"></i><span> 资源共享</span></a></li><li><a class="site-page child" href="/webstack/"><i class="fa-fw fa-fw fas fa-tachometer-alt"></i><span> 导航平台</span></a></li><li><a class="site-page child" href="/game/"><i class="fa-fw fa-fw fas fa-gamepad"></i><span> 游戏平台</span></a></li><li><a class="site-page child" href="/wtools/"><i class="fa-fw fa-fw fa fa-briefcase"></i><span> 工具平台</span></a></li><li><a class="site-page child" href="/proc/"><i class="fa-fw fa-fw fa fa-th"></i><span> 项目中心</span></a></li><li><a class="site-page child" href="http://tools.zerofc.cn/"><i class="fa-fw fa-fw fa fa-bookmark"></i><span> 轻量工具</span></a></li><li><a class="site-page child" href="/video/"><i class="fa-fw fa-fw fas fa-video"></i><span> 视频平台</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-14T10:11:11.000Z" title="发表于 2026-12-14 18:11:11">2026-12-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-14T10:25:11.176Z" title="更新于 2026-12-14 18:25:11">2026-12-14</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%85%B6%E4%BB%96%E7%BC%96%E7%A8%8B/">其他编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><h2 id="一、前言"><a href="#一、前言" class="headerlink" title="一、前言"></a>一、前言</h2><p>GPT6.3 这几天刚发布，我又焦虑了。</p>
+<p>说起来有点好笑，我这个 AI 游戏开发系列才写到第三篇，用的还是老版本模型。新模型一出来，之前折腾的那套流程好像又过时了。</p>
+<p>但这次的焦虑和以往不太一样。</p>
+<p>以前是怕自己写的代码被 AI 取代，现在是发现——模型迭代太快，我连跟都跟不过来，更别说用起来。</p>
+<p>正好借这个机会，把最近折腾的一件事理一理：同样是做游戏，用 GPT6.2 直接生成，和用 MCP 控制 CocosCreator，到底哪个更省心。</p>
+<!-- 【配图1】GPT6.3 发布相关截图或封面图 -->
+
+<h2 id="二、焦虑，从版本更新开始"><a href="#二、焦虑，从版本更新开始" class="headerlink" title="二、焦虑，从版本更新开始"></a>二、焦虑，从版本更新开始</h2><p>GPT6.3 主打编码和视觉设计，官方说法是能端到端地把一个想法变成能跑的东西。</p>
+<p>听起来很美好。</p>
+<p>但我第一反应不是兴奋，是有点慌。</p>
+<p>因为就在前几天，我还在用 GPT6.2 配合 CocosCreator 做小游戏。刚把流程跑顺，新模型就来了。</p>
+<p>这种感觉，就像你刚学会开车，突然告诉我车自己会开了。</p>
+<p>那我学的还有用吗？</p>
+<!-- 【配图2】版本更新时间线或新旧模型对比图 -->
+
+<p>冷静下来想了想，其实焦虑的点搞错了。</p>
+<p>我不是靠“会不会写代码”吃饭的，我是用它来做点自己想做的东西。</p>
+<p>所以问题不该是“AI 会不会取代我”，而是“这门工具，能不能让我更快地把想法落地”。</p>
+<p>想通这一点，我就把重心从追新，转到了流程上。</p>
+<h2 id="三、两条路线，先摆出来"><a href="#三、两条路线，先摆出来" class="headerlink" title="三、两条路线，先摆出来"></a>三、两条路线，先摆出来</h2><p>做 AI 游戏开发，现在大致有两条路。</p>
+<p>第一条，端到端生成。</p>
+<p>给模型一句话，它直接吐出一个能玩的游戏。画面、逻辑、资源全给你打包好。</p>
+<p>第二条，引擎 + AI 辅助。</p>
+<p>游戏还是从 CocosCreator 这种传统引擎开始，AI 只负责写代码、调资源、搭场景，但整个过程在你眼皮底下，可控。</p>
+<p>我这个系列走的一直是第二条。</p>
+<p>这次特意把两条路都跑了一遍，用 GPT6.2 对比了一下用 MCP 控制 CocosCreator 的体验。</p>
+<h2 id="四、GPT6-2-直接生成，快是快"><a href="#四、GPT6-2-直接生成，快是快" class="headerlink" title="四、GPT6.2 直接生成，快是快"></a>四、GPT6.2 直接生成，快是快</h2><p>先说端到端这条路。</p>
+<p>把需求描述丢给 GPT6.2，等一会儿，它真的能给你一个能跑的 demo。</p>
+<p>快，是真的快。</p>
+<p>但问题也在这儿——</p>
+<p>你不知道它内部怎么搭的，代码几千行，敢改的没几行。</p>
+<p>想换个角色？想调个数值？想加个关卡？</p>
+<p>每一处都得重新描述，重新生成。</p>
+<p>这种感觉，就像点外卖。吃是能吃饱，但你想让厨师少放点辣，得重新下一单。</p>
+<!-- 【配图3】GPT6.2 生成游戏的界面或结果截图 -->
+
+<h2 id="五、MCP-控制-CocosCreator，方便在哪"><a href="#五、MCP-控制-CocosCreator，方便在哪" class="headerlink" title="五、MCP 控制 CocosCreator，方便在哪"></a>五、MCP 控制 CocosCreator，方便在哪</h2><p>再看第二条路。</p>
+<p>我在系列第一篇里就写过，CocosCreator 装了 cocos-mcp-server 之后，AI 编程 IDE 就能直接操控编辑器。</p>
+<p>这次我特意对比了几个高频操作。</p>
+<h3 id="1-改节点属性"><a href="#1-改节点属性" class="headerlink" title="1. 改节点属性"></a>1. 改节点属性</h3><p>直接在对话里说“把主角的缩放改成 0.8”，MCP 就去编辑器里改了，不用手动翻面板。</p>
+<h3 id="2-搭场景"><a href="#2-搭场景" class="headerlink" title="2. 搭场景"></a>2. 搭场景</h3><p>让它把图片资源拖进场景、挂上脚本，一步到位。</p>
+<h3 id="3-调-Spine-动画"><a href="#3-调-Spine-动画" class="headerlink" title="3. 调 Spine 动画"></a>3. 调 Spine 动画</h3><p>这个是我最近在做的，系列第三篇也讲过。用 MCP 控制绑骨和动画切换，比手点快太多。</p>
+<!-- 【配图4】MCP 控制 CocosCreator 的操作截图 -->
+
+<p>关键区别在于，这些操作是“看得见”的。</p>
+<p>AI 每改一步，编辑器里立刻有反馈。不对就撤回，或者再说一句让它改回来。</p>
+<p>这才是“方便”两个字真正的意思——不是不用你动手，而是你能随时接手。</p>
+<h2 id="六、再补个实测：GPT6-3-做-Spine-动画"><a href="#六、再补个实测：GPT6-3-做-Spine-动画" class="headerlink" title="六、再补个实测：GPT6.3 做 Spine 动画"></a>六、再补个实测：GPT6.3 做 Spine 动画</h2><p>说到 Spine，正好新模型出来，我顺手测了一把。</p>
+<p>结果有点超出预期。</p>
+<p>GPT6.3 做 Spine 动画，是直接生成工程文件。</p>
+<p>不是给你一堆图片让你自己拼，也不是指导你一步步点菜单，而是直接吐出一个能打开的 Spine 工程。</p>
+<p>这点很关键。</p>
+<p>因为之前用国内模型做同样的活，走的是“让 AI 操作 Spine”的路子——它得先理解界面，再一步步点，中间还要来回确认。</p>
+<p>实测下来，GPT6.3 直接出工程文件的生成时间，比国内模型通过操作 Spine 快了 5 倍。</p>
+<p>注意，是 5 倍，不是快一点。</p>
+<!-- 【配图5】GPT6.3 生成的 Spine 工程文件截图 / 与国内模型耗时对比 -->
+
+<p>这里我不是要吹哪个模型多厉害。</p>
+<p>我想说的是，路线不一样，效率差得不是一星半点。</p>
+<p>端到端直接出工程，和一步步操作界面，本来就是两个量级的东西。</p>
+<p>这也是我一直觉得“过程值得记录”的原因——同样的目标，路径选对了，时间是能成倍省下来的。</p>
+<h2 id="七、对比下来，我的结论"><a href="#七、对比下来，我的结论" class="headerlink" title="七、对比下来，我的结论"></a>七、对比下来，我的结论</h2><p>把两条路摆在一起，结论其实挺清楚。</p>
+<p>端到端生成适合 demo，图一个快。</p>
+<p>MCP 控制引擎适合要做长久的东西，图一个稳。</p>
+<p>用一句话概括我的感受：</p>
+<p><strong>AI 负责把起点往前推，人负责决定往哪走。</strong></p>
+<!-- 【配图6】两条路线对比表格或总结图 -->
+
+<h2 id="八、未来游戏开发的空间"><a href="#八、未来游戏开发的空间" class="headerlink" title="八、未来游戏开发的空间"></a>八、未来游戏开发的空间</h2><p>聊到这，就不得不往远看一点。</p>
+<p>很多人担心 AI 一来，游戏开发就没普通人什么事了。</p>
+<p>但我反而觉得，空间更大了。</p>
+<p>因为门槛降了。</p>
+<p>以前你要懂引擎、懂代码、懂美术，才能把一个想法做出来。现在这些“体力活”，AI 能帮你扛一大半。</p>
+<p>那剩下的，是什么？</p>
+<p>是想法本身。</p>
+<p>是你会不会讲故事，懂不懂玩家想要什么，能不能把一个好玩的点子拆成可执行的步骤。</p>
+<p>这些东西，AI 暂时还给不了。</p>
+<p>所以与其焦虑会不会被取代，不如想想——你脑子里那个一直没做出来的游戏，现在是不是终于有机会了？</p>
+<h2 id="九、写在后面"><a href="#九、写在后面" class="headerlink" title="九、写在后面"></a>九、写在后面</h2><p>再强调一下，我不是做游戏开发的，平时就是对这个感兴趣，所以很多做法并不规范。</p>
+<p>这次对比也只是我个人的折腾记录，不一定对，但确实是实测出来的。</p>
+<p>工具更新得再快，能把你脑子里的东西做出来，才是真的。</p>
+<p>至于版本焦虑，慢慢跟吧，反正也跟不完。</p>
+<p>这个系列后面还会继续，Spine、美术资产生成这些坑，我一个个填。</p>
+<!-- 【配图7】系列预告图 -->
+
+<h2 id="个人游戏开发"><a href="#个人游戏开发" class="headerlink" title="个人游戏开发"></a>个人游戏开发</h2><p><img src="https://www.zerofc.cn/img/PHP%E5%A6%82%E4%BD%95%E5%9C%A8Windows%E4%B8%AD%E5%AE%9A%E4%B9%89CMD%E5%91%BD%E4%BB%A4/image-20240805201033707.png" alt="image-20250408192801332"></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zerofc.cn">北桥苏</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zerofc.cn/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/">https://www.zerofc.cn/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zerofc.cn" target="_blank">ZERO开发</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/">AI游戏开发</a></div><div class="post-share"><div class="social-share" data-image="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/cover.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏一下~</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/qrcode/wechat_trade.jpg" target="_blank"><img class="post-qr-code-img" src="/img/qrcode/wechat_trade.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/qrcode/alipay_trade.jpg" target="_blank"><img class="post-qr-code-img" src="/img/qrcode/alipay_trade.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/" title="聊天App功能设计：会话、通讯录与个人中心"><img class="cover" src="/./img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">聊天App功能设计：会话、通讯录与个人中心</div></div><div class="info-2"><div class="info-item-1">一、前言聊天 App 看起来是再普通不过的产品，真要自己从零搭一套，光是底部那几个 Tab 的取舍就够琢磨一阵。 这篇文章不聊具体的框架和选型，只从功能设计的角度，把一套 IM 聊天 App 最常见的几个模块拆开说说：会话、通讯录、消息交互、个人中心、设置。都是通用设计，换个业务场景也能套用。 二、整体结构主流聊天 App 底部基本都是四个 Tab：聊天 &#x2F; 通讯录 &#x2F; 规则（或发现）&#x2F; 我的。  聊天：承载所有会话，是用户停留最久的地方。 通讯录：群聊、好友、系统会话的入口。 规则 &#x2F; 发现：放说明页或扩展功能。 我的：个人信息与全局设置的聚合。  这种四 Tab 结构的好处是层级浅、上手快，用户几乎零学习成本。 三、客户端功能App 底部四大 Tab：聊天 &#x2F; 通讯录 &#x2F; 规则 &#x2F; 我的，整体界面仿主流聊天软件，用户上手零门槛。    功能 说明    💬 聊天模块 聊天会话列表，含「新的朋友」「通知公告」系统会话，群聊未读红点提醒   👥 通讯录 群聊列表、好友列表，右上角支持「扫一扫」「添加好友」，...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/" title="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨"><img class="cover" src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-01</div><div class="info-item-2">AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨</div></div><div class="info-2"><div class="info-item-1">一、前言之前我出过一个视频《Spine动画入门（一）：立绘拆分还得”手工”》。 现在有 AI 了，上传一张立绘角色图，会自动对 Spine 需要的部件进行识别拆分并生成 PSD。 如果在做动画时，比如一些关节处变形过大，可以再手工进行绘制重叠部分。 最后还有一个 AI 工具能将分层的 PSD 自动生成绑定骨骼和刷权重的 Spine 工程。 极大地节省了独立游戏开发的时间，下面就开始介绍这两个工具了。 二、See-Through 介绍一个开源单图图层分解工具——丢进去一张二次元角色立绘，出来一个带透明通道、按前后顺序排好的分层 PSD，最多 23 个语义图层（前发 &#x2F; 后发 &#x2F; 脸 &#x2F; 左右眼 &#x2F; 眉 &#x2F; 嘴 &#x2F; 躯干 &#x2F; 手臂 &#x2F; 手 &#x2F; 上衣 &#x2F; 裙裤 &#x2F; 配饰 &#x2F; 武器…）。 可以本地搭建后在 ComfyUI 中作为一个节点使用，也可以在阿里魔搭平台中直接使用现成的，拖入一张图，等待后下载一个拆分后的 PSD。  三、psd2spine 简介一个把分层 PS...</div></div></div></a><a class="pagination-related" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/" title="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator"><img class="cover" src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-01</div><div class="info-item-2">AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator</div></div><div class="info-2"><div class="info-item-1">一、前言前段时间沉迷做 AI 漫剧，一口气手搓完了 5 集。 猛地发现，游戏开发”变天”了——有人用 Claude Fable 5 做了一个大小不到 2M 的 3A 游戏《几猫》。 好奇心上来，我暂时撂下漫剧的活，也去折腾了一下 AI 做游戏。毕竟 token 不用，下次也会清零。  二、路线选择试玩了《几猫》，也了解了一下 Fable，给我的感觉是：像得惊人，小得诚实，短得致命。 它把直接端到用户面前的画面几乎做到了九成，整包又小，但目前这种游戏开发路线是彻底的结果导向。 在可改性、系统结构上几乎为零。整个游戏逻辑代码将近上万行，能让人类程序员敢改动的可能就百来行。 又回到我年终总结里的那句话：AI 正在让我们的过程变得稀缺。 一款游戏如果只是 demo 阶段，确实可以用这种方式。但游戏作为人类史上第九大艺术，后期调整维护是必然的。 在编程语言没有被完全取代之前，代码工程化对我们来说依然重要。于是我去找有没有折中的方法：游戏开发还是从传统带编辑器的引擎开始，只是在写代码和操作上，可以半自动地让 AI 来完成。 当然，这种方案是有的。基于我之前使用的 Cocos Creator，...</div></div></div></a><a class="pagination-related" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/" title="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画"><img class="cover" src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-01</div><div class="info-item-2">AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画</div></div><div class="info-2"><div class="info-item-1">一、前言以前改一帧曲线，得在 Spine 里点开 Graph 面板拖贝塞尔手柄。 如果说现在有了 AI 后，你只需在对话框里说一句”idle 呼吸幅度减半、尾巴延后两帧、第 40 帧眨个眼”，它就会替你去改 JSON、校验、再导回 .spine。 它不模拟鼠标、不往 Spine 里塞插件，走的是官方认的那条路：导出 JSON → 改文本 → CLI Import Data 回写，每次自动留 .bak。 路还是原来的路，只不过不用人工从零开始手搓游戏动画了，下面就介绍一下如何在 WorkBuddy 指挥 Spine 3.8.75 制作动画，用的是 spine-mcp-server。  二、spine-mcp-server 介绍地址：https://github.com/zhoushengmin/spine-mcp-server 目前唯一把 Spine 3.8.75 Professional 的编辑器能力按 55 个 MCP 工具包出来、专门给 Trae &#x2F; Cursor &#x2F; WorkBuddy 这类 AI 客户端”使唤”的本地服务。 这里有一个大前提：如果安装和...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">北桥苏</div><div class="author-info-description">公众号：ZERO开发</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">98</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">12</div></a></div><a id="card-info-btn" href="https://space.bilibili.com/286666708/"><i class="fas fa-video"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/z11r00" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="tencent://message/?uin=2652364582&amp;Menu=yes" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">微信公众号：ZERO开发，致力于为猿友们提供有价值的内容</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">一、前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%84%A6%E8%99%91%EF%BC%8C%E4%BB%8E%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E5%BC%80%E5%A7%8B"><span class="toc-number">2.</span> <span class="toc-text">二、焦虑，从版本更新开始</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%A4%E6%9D%A1%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%85%88%E6%91%86%E5%87%BA%E6%9D%A5"><span class="toc-number">3.</span> <span class="toc-text">三、两条路线，先摆出来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81GPT6-2-%E7%9B%B4%E6%8E%A5%E7%94%9F%E6%88%90%EF%BC%8C%E5%BF%AB%E6%98%AF%E5%BF%AB"><span class="toc-number">4.</span> <span class="toc-text">四、GPT6.2 直接生成，快是快</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81MCP-%E6%8E%A7%E5%88%B6-CocosCreator%EF%BC%8C%E6%96%B9%E4%BE%BF%E5%9C%A8%E5%93%AA"><span class="toc-number">5.</span> <span class="toc-text">五、MCP 控制 CocosCreator，方便在哪</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%94%B9%E8%8A%82%E7%82%B9%E5%B1%9E%E6%80%A7"><span class="toc-number">5.1.</span> <span class="toc-text">1. 改节点属性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%90%AD%E5%9C%BA%E6%99%AF"><span class="toc-number">5.2.</span> <span class="toc-text">2. 搭场景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%B0%83-Spine-%E5%8A%A8%E7%94%BB"><span class="toc-number">5.3.</span> <span class="toc-text">3. 调 Spine 动画</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%86%8D%E8%A1%A5%E4%B8%AA%E5%AE%9E%E6%B5%8B%EF%BC%9AGPT6-3-%E5%81%9A-Spine-%E5%8A%A8%E7%94%BB"><span class="toc-number">6.</span> <span class="toc-text">六、再补个实测：GPT6.3 做 Spine 动画</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%AF%B9%E6%AF%94%E4%B8%8B%E6%9D%A5%EF%BC%8C%E6%88%91%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="toc-number">7.</span> <span class="toc-text">七、对比下来，我的结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%9C%AA%E6%9D%A5%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E7%9A%84%E7%A9%BA%E9%97%B4"><span class="toc-number">8.</span> <span class="toc-text">八、未来游戏开发的空间</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E5%86%99%E5%9C%A8%E5%90%8E%E9%9D%A2"><span class="toc-number">9.</span> <span class="toc-text">九、写在后面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AA%E4%BA%BA%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91"><span class="toc-number">10.</span> <span class="toc-text">个人游戏开发</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/" title="AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比"/></a><div class="content"><a class="title" href="/2026/12/14/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E5%9B%9B%EF%BC%89%EF%BC%9AGPT6.2%E4%B8%8EMCP%E6%8E%A7%E5%88%B6CocosCreator%E7%9A%84%E4%BE%BF%E6%8D%B7%E6%80%A7%E5%AF%B9%E6%AF%94/" title="AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比">AI游戏开发（四）：GPT6.2与MCP控制CocosCreator的便捷性对比</a><time datetime="2026-12-14T10:11:11.000Z" title="发表于 2026-12-14 18:11:11">2026-12-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/" title="聊天App功能设计：会话、通讯录与个人中心"><img src="/./img/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="聊天App功能设计：会话、通讯录与个人中心"/></a><div class="content"><a class="title" href="/2026/12/07/%E8%81%8A%E5%A4%A9App%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BC%9A%E8%AF%9D%E3%80%81%E9%80%9A%E8%AE%AF%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83/" title="聊天App功能设计：会话、通讯录与个人中心">聊天App功能设计：会话、通讯录与个人中心</a><time datetime="2026-12-07T07:56:01.000Z" title="发表于 2026-12-07 15:56:01">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/" title="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画"/></a><div class="content"><a class="title" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%89%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8Workbuddy%E6%8C%87%E6%8C%A5Spine%E5%88%B6%E4%BD%9C%E5%8A%A8%E7%94%BB/" title="AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画">AI游戏开发（三）：如何用Workbuddy指挥Spine制作动画</a><time datetime="2026-12-01T07:31:06.000Z" title="发表于 2026-12-01 15:31:06">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/" title="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨"/></a><div class="content"><a class="title" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%BA%8C%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8See-Through%E6%99%BA%E8%83%BD%E5%9B%BE%E5%B1%82%E6%8B%86%E5%88%86%E5%B9%B6%E7%BB%91%E9%AA%A8/" title="AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨">AI游戏开发（二）：如何用See-Through智能图层拆分并绑骨</a><time datetime="2026-12-01T07:27:10.000Z" title="发表于 2026-12-01 15:27:10">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/" title="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator"><img src="/./img/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator"/></a><div class="content"><a class="title" href="/2026/12/01/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8Qoder%20IDE%E6%8C%87%E6%8C%A5CocosCreator/" title="AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator">AI游戏开发（一）：如何在Qoder IDE指挥CocosCreator</a><time datetime="2026-12-01T06:24:45.000Z" title="发表于 2026-12-01 14:24:45">2026-12-01</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2017 - 2026 By 北桥苏</span></div><div class="footer_custom_text">Copyright© ZERO开发-独立开发者的日常总结<br/><a href="https://beian.miit.gov.cn/" target="_blank">赣ICP备16002525号-1</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: 'Ov23…………1C6fM',
+      clientSecret: '4304…………44433f77352',
+      repo: 'z11r00.github.io',
+      owner: 'z11r00',
+      admin: ['z11r00'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '19d2c425c2ed1dfd694f6d3d77313966'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
